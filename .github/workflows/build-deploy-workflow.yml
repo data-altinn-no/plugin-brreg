@@ -17,6 +17,7 @@ jobs:
     pull-requests: write
   uses: data-altinn-no/deploy-actions/.github/workflows/dan-deploy-flow.yml@61a7edd132ef73dbb446086d01ac0557dc28e258
   with:
+    dotnet_version: '11.0.x'
     artifact_name: 'dan-plugin-brreg' # Can be omitted, defaults to 'artifact'
     function_project_path: 'src/Dan.Plugin.Brreg'
   secrets:
