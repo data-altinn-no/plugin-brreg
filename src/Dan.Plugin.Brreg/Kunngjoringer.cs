@@ -35,11 +35,16 @@ namespace Dan.Plugin.Brreg
         {
             string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
             var evidenceHarvesterRequest = JsonConvert.DeserializeObject<EvidenceHarvesterRequest>(requestBody);
-            return await EvidenceSourceResponse.CreateResponse(req, () => GetAnnouncementUrl(evidenceHarvesterRequest.SubjectParty.NorwegianOrganizationNumber));
+            return await EvidenceSourceResponse.CreateResponse(req, () => GetAnnouncementUrl(evidenceHarvesterRequest?.SubjectParty?.NorwegianOrganizationNumber));
         }
 
         private async Task<List<EvidenceValue>> GetAnnouncementUrl(string norwegianOrganizationNumber)
         {
+            if (string.IsNullOrEmpty(norwegianOrganizationNumber))
+            {
+                throw new Dan.Common.Exceptions.EvidenceSourcePermanentClientException(Constants.ERROR_PARAMETERS_MISSING, "Missing Norwegian organization number in subject party");
+            }
+
             var url = string.Format(_settings.AnnouncementUrl, norwegianOrganizationNumber);
 
             var eb = new EvidenceBuilder(_metadata, nameof(Kunngjoringer));
